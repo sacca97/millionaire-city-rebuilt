@@ -1,0 +1,14 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Millionaire City",
+  "outputfilename": "millionaire-city",
+  "frontend:dir": "ui",
+  "wailsjsdir": "build/bin",
+  "author": { "name": "Millionaire City Revival contributors" },
+  "info": {
+    "companyName": "Millionaire City Revival",
+    "productName": "Millionaire City",
+    "productVersion": "0.2.0",
+    "comments": "Millionaire City, offline"
+  }
+}

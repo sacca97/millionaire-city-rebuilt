@@ -1,5 +1,7 @@
 # Rust server end-to-end check (real clients)
 
+> History: this describes the Rust server, replaced by the Go server (`apps/server-go`) in December 2026.
+
 Date 2026-10-31. Rust binary built with `CARGO_TARGET_DIR=apps/server-rs/target-e2e cargo build` (debug), copied to the scratchpad and run from there.
 All runs used a fresh temp SQLite DB per run; part A used `MCITY_ORACLE_PORT_BASE=31853`, everything sequential.
 

@@ -1,5 +1,7 @@
 # Rust server rewrite
 
+> History: this describes the Rust server, replaced by the Go server (`apps/server-go`) in December 2026.
+
 **Status (wave 3 done):** the Rust server is the only server. `apps/server` (TypeScript) was deleted; it stays in git history (last commit that contains it). `make run/dev`, `run.sh`, the desktop app, `tools/app`, CI and the oracle harness use the Rust binary. The conformance suite moved to `tools/conformance` (`make conformance`, 209/209, no Rust-only gating). `apps/server-rs/data/*.json` are the source of truth for the fixed save data (the export script is gone). `apps/server/assets` moved to `apps/server-rs/assets`. Everything below is the historical plan; paths `apps/server/...` refer to git history.
 
 Goal: replace the Node/TypeScript server (`apps/server`) with a Rust server that behaves identically, so both the original Flash
@@ -191,4 +193,4 @@ trailing slash/upper-case paths, HEAD, Facebook shim endpoints). Bodies and head
 
 ## Offline NPC friends
 
-The friends backend (Facebook shim friends, NPC upgrades of the own city, NPC investments, page hook) is Rust-only: see `docs/rust-server-friends.md`.
+The friends backend (Facebook shim friends, NPC upgrades of the own city, NPC investments, page hook) is Rust-only: see `docs/npc-friends.md`.

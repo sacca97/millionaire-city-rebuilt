@@ -3,7 +3,7 @@
 // PollManager key upgrade + sku). Counter shortcut: the poll counter "upgradehouses_005_002" is seeded at 69, one real upgrade of a
 // houses_005_002 house on Sheik (layout: 10 such houses, all "waiting") makes 70.
 // Visit: friends bar Sheik (688,547), "Friend Upgrade" popup (two clicks at 380,430), click candidate houses (add_upgrade_item),
-// Home (365,447). Which house is houses_005_002 is found from the sid of each add_upgrade_item (apps/server-rs/data/sheikLayout.json).
+// Home (365,447). Which house is houses_005_002 is found from the sid of each add_upgrade_item (apps/server-go/save/data/sheikLayout.json).
 export const seed = (_u, prof) => {
   prof.exp = "6000"; prof.DCCoins = "500000";
   const missions = prof.Profile.find((entry) => Array.isArray(entry.Missions));

@@ -2,19 +2,19 @@
 
 Proves that the server behaves like the original TypeScript reference server (deleted from the tree, still in git history: the last
 commit that contains `apps/server`). It starts the server under test as a **child process**, talks to it only over **HTTP(S)**, and
-reads or seeds state only through the **SQLite file**. Nothing from the server source is imported. The server under test is the Rust
-server (`apps/server-rs`, binary `mcity-server`); all tests, including the NPC friends ones, run by default.
+reads or seeds state only through the **SQLite file**. Nothing from the server source is imported. The server under test is the Go
+server (`apps/server-go`, binary `mcity-server`); all tests, including the NPC friends ones, run by default.
 
 ## Running
 
 ```sh
-make server        # cargo build --release in apps/server-rs (once, and after server changes)
-make conformance   # the whole suite against the release binary (path resolved through tools/server-binary.mjs)
+make server        # once, and after server changes
+make conformance   # the whole suite against apps/server-go/bin/mcity-server
 # a single file / test name filter
 npm run conformance -w @mcity/conformance -- offline
 # against another binary or command (any shell command that starts the server, configured only through the env vars of
 # docs/rust-server-plan.md: MCITY_HTTP_PORT, MCITY_HTTPS_PORT, MCITY_FACEBOOK_PORT, MCITY_DB_PATH, MCITY_CLIENT_DIST, ...)
-MCITY_SERVER_CMD="$(node tools/server-binary.mjs --debug)" npm run conformance -w @mcity/conformance
+MCITY_SERVER_CMD=/path/to/another/server npm run conformance -w @mcity/conformance
 ```
 
 The command is run as `sh -c "exec $MCITY_SERVER_CMD"` (so it cannot start with `VAR=value`, put variables in the environment).
@@ -23,9 +23,9 @@ Environment knobs of the suite itself:
 
 | variable | meaning |
 | --- | --- |
-| `MCITY_SERVER_CMD` | shell command that starts the server under test (default: the release binary resolved by `tools/server-binary.mjs`) |
+| `MCITY_SERVER_CMD` | shell command that starts the server under test (default: the binary built by `make server`) |
 | `MCITY_SERVER_CWD` | working directory of that command (default: the repository root) |
-| `CONF_LIVE_SEED=1` | seed the database while the server keeps running instead of stop/write/start (only valid for servers that read the DB on every request; the Rust server caches, so do not use it) |
+| `CONF_LIVE_SEED=1` | seed the database while the server keeps running instead of stop/write/start (only valid for servers that read the DB on every request; the Go server caches, so do not use it) |
 | `CONF_WORKERS` | number of test files running in parallel (default 6; each server uses 3 ports of 32200-32399) |
 | `CONF_RECORD=1` | re-record `fixtures/routes.golden.json` (one file at a time: `-- routes`, then `-- facebookShim`); only for an intended behaviour change |
 
@@ -87,7 +87,7 @@ Time-dependent behaviour is tested by seeding stored timestamps (`savedAt`, `dai
 | `server.collectibles.conf.test.ts` | house collectible awards and claims |
 | `server.misc.conf.test.ts` | archived assets, rule patching, VIP club, signature, payments, launcher page, `/local/*` |
 | `routes.conf.test.ts` (new) | every route of `serverApp.ts`: golden status/headers/body hash, `/local/*` validation, `/Game` protocol edge cases |
-| `friends.conf.test.ts` (new, ) | offline NPC friends (Facebook shim friends, own-city NPC upgrades, `/local/npc-invest`, page hook); runs by default; see docs/rust-server-friends.md |
+| `friends.conf.test.ts` (new, ) | offline NPC friends (Facebook shim friends, own-city NPC upgrades, `/local/npc-invest`, page hook); runs by default; see docs/npc-friends.md |
 | `facebookShim.conf.test.ts` (new) | all Facebook stand-in endpoints, name/picture following the local profile, enable/disable switches |
 
 ## Coverage: original test -> conformance test

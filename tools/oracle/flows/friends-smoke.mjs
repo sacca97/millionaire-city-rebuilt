@@ -1,5 +1,5 @@
-// Smoke of the offline NPC friends with the ORIGINAL client (needs the Rust server: MCITY_ORACLE_SERVER_CMD=.../mcity-server, and the
-// harness loader maps graph/api.facebook.com to the shim, see docs/rust-server-friends.md):
+// Smoke of the offline NPC friends with the ORIGINAL client (needs the server: MCITY_ORACLE_SERVER_CMD=.../mcity-server, and the
+// harness loader maps graph/api.facebook.com to the shim, see docs/npc-friends.md):
 //  1. the friends bar shows Mayor + Cindy + Sheik (no loading spinner)
 //  2. click Sheik: his city loads ("Sheik's City", $900M), the "Friend Upgrade" popup is dismissed (several clicks are needed)
 //  3. click a few buildings: a renting house sends add_upgrade_item ("x 5" upgrades left becomes "x 4", exp/coins grow)

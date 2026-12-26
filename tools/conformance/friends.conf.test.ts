@@ -1,4 +1,4 @@
-// Offline NPC friends (Ronald, Cindy, Sheik); see docs/rust-server-friends.md.
+// Offline NPC friends (Ronald, Cindy, Sheik); see docs/npc-friends.md.
 import { describe, expect, test } from "vitest";
 import { clientFor } from "./lib/client.js";
 import { httpsGet, request } from "./lib/http.js";
@@ -8,7 +8,6 @@ cleanupServersAfterEach();
 
 const NPC_IDS = ["100000000000101", "100000000000102", "100000000000103"];
 const ORIGINAL_NPCS_EXT_ID = ["100001135295884", "100001188295998", "100001211196508"]; // FriendsManager.as:36, dropped by the client
-const describeRust = describe;
 
 async function setup(env: Record<string, string> = {}) {
   const server = await startServer({ env });
@@ -22,7 +21,7 @@ async function setup(env: Record<string, string> = {}) {
 
 const house = (sid: string, mode = "5") => ({ Item: [{ State: [], id: "1", mode }], sid, csid: "1", sku: "houses_001_001", x: String(40 + Number(sid)), y: "40", isSuspended: "0" });
 
-describeRust("offline NPC friends (Rust server)", () => {
+describe("offline NPC friends", () => {
   test("Facebook shim: /me/friends with the client's access_token lists the three NPCs, never the original NPCS_EXT_ID; a bare probe stays empty", async () => {
     const { server } = await setup();
     const get = (p: string) => httpsGet(`${server.facebookUrl}${p}`);

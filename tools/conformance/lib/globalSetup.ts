@@ -6,7 +6,7 @@ import { DEFAULT_SERVER_CMD } from "./serverCmd.js";
 /** Remove port locks / temp dirs that a crashed earlier run left behind (older than 15 minutes). */
 export default function setup(): () => void {
   if (!process.env.MCITY_SERVER_CMD && !fs.existsSync(DEFAULT_SERVER_CMD)) {
-    throw new Error(`server binary not found: ${DEFAULT_SERVER_CMD}. Run \`make server\` (cargo build --release in apps/server-rs) or set MCITY_SERVER_CMD.`);
+    throw new Error(`server binary not found: ${DEFAULT_SERVER_CMD}. Run \`make server\` or set MCITY_SERVER_CMD.`);
   }
   const tmp = os.tmpdir();
   const now = Date.now();

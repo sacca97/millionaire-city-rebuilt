@@ -1,5 +1,7 @@
 # Rust server: performance and size
 
+> History: this describes the Rust server, replaced by the Go server (`apps/server-go`) in December 2026.
+
 Goal: faster and leaner with no observable change. Responses stay byte-identical, the SQLite schema and the stored JSON text stay the
 same (a DB file still works with the TS server). "Before" is the server as of the start of this work (`apps/server-rs` with the
 default release profile), "after" is the current tree. Numbers come from `tools/bench/` on a shared, noisy 20-core machine, so the

@@ -10,17 +10,17 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:server": "cd apps/server-rs && cargo run --release",
+    "dev:server": "cd apps/server-go && go run ./cmd/mcity-server",
     "dev:client": "npm run dev -w @mcity/client",
     "build": "npm run build:client",
     "build:client": "npm run build -w @mcity/shared && npm run build -w @mcity/client",
     "start": "npm run build:client && npm run dev:server",
-    "test": "npm run test -w @mcity/client && npm run test -w @mcity/rules && cd apps/server-rs && cargo test",
+    "test": "npm run test -w @mcity/client && npm run test -w @mcity/rules && cd apps/server-go && go test ./...",
     "typecheck": "npm run typecheck -w @mcity/client",
     "conformance": "npm run conformance -w @mcity/conformance",
     "prepare-client": "node tools/prepare-client.mjs",
-    "dev:desktop": "npm --prefix apps/desktop ci && npm --prefix apps/desktop run dev",
-    "package": "npm --prefix apps/desktop ci && npm --prefix apps/desktop run build"
+    "dev:desktop": "make app-dev",
+    "package": "node apps/desktop/scripts/package.mjs"
   },
   "engines": {
     "node": ">=22.12"

@@ -1,4 +1,4 @@
-// Opt-in helper for MCITY_ORACLE_SERVER_CMD runs (the Rust server has no cmdlog hook): a transparent proxy in front of it that appends every
+// Opt-in helper for MCITY_ORACLE_SERVER_CMD runs (the server has no cmdlog hook): a transparent proxy in front of it that appends every
 // cmdList POST to MCITY_CMDLOG (the format of the old cmdlog.cjs preload). usage: node cmdlog-proxy.cjs <pubBase> <innerBase> <hostsCertDir>
 // public ports pubBase(http), +1(https), +2(facebook shim https) forward to innerBase, +1, +2 on 127.0.0.1 (https inner is not verified).
 const http = require("node:http"), https = require("node:https"), fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process");

@@ -8,7 +8,7 @@ import { GameCommands, type ProfileSnapshot } from "../src/net/commands";
 import { GameConnection } from "../src/net/protocol";
 import { CommandQueue } from "../src/net/session";
 import { parseWorld, type WorldState } from "../src/model/save";
-import { setDocument, startTestServer, type TestServer } from "./rustServer";
+import { setDocument, startTestServer, type TestServer } from "./testServer";
 
 const apps: TestServer[] = [];
 afterEach(async () => {

@@ -8,7 +8,7 @@ import { Game, type GameItem } from "../src/game/game";
 import { RENT_MODE, STATE_ID } from "../src/net/commands";
 import { parseWorld, type WorldState } from "../src/model/save";
 import { GameConnection } from "../src/net/protocol";
-import { setDocument, startTestServer, type TestServer } from "./rustServer";
+import { setDocument, startTestServer, type TestServer } from "./testServer";
 import { fetchText, loadDefsSync } from "./helpers";
 
 const apps: TestServer[] = [];

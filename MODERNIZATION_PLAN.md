@@ -16,8 +16,8 @@ The first route prioritizes preservation and lower implementation effort. The se
 The repository contains:
 
 - The recovered `assets/dchoc1-a.akamaihd.net/0.501/mcity/Datas/Dollars.swf`, supporting SWFs, images, and XML rules.
-- A server with command handlers and SQLite persistence: originally TypeScript/Express in `apps/server`, now the Rust server in `apps/server-rs` (the TS server is in git history).
-- (Historical) an Electron 10.4.7 desktop launcher with Pepper Flash; superseded by the Tauri app in `apps/desktop`.
+- A server with command handlers and SQLite persistence: originally TypeScript/Express in `apps/server`, now the Go server in `apps/server-go` (the TypeScript and Rust ones are in git history).
+- (Historical) an Electron 10.4.7 desktop launcher with Pepper Flash; superseded by the Wails app in `apps/desktop`.
 - Selected ActionScript patches in `client-patch-sources`.
 - A JPEXS preparation script, `tools/prepare-client.mjs` (formerly `apps/server/src/scripts/prepareClient.ts`), that produces a modified SWF.
 - Shared protocol helpers in `packages/shared`. Responses contain XML envelopes with JSON command data; saves also use legacy structures.
@@ -180,7 +180,7 @@ Return findings with repository file references, distinguish verified facts from
 
 Repository review corrected several plan assumptions:
 
-- The "SQLite save" is JSON documents keyed by tag in `save_documents` (`apps/server-rs/src/database.rs`, formerly `apps/server/src/database.ts`), mirroring XML as string-typed trees with packed and ASCII-encoded fields.
+- The "SQLite save" is JSON documents keyed by tag in `save_documents` (`apps/server-go/store/database.go`, formerly `apps/server/src/database.ts`), mirroring XML as string-typed trees with packed and ASCII-encoded fields.
 - The server records client-reported state. It has no placement/footprint validation, and income math is probably computed in the Flash client. Neighbors are hardcoded NPCs, and login is unauthenticated.
 - `tools/prepare-client.mjs` needs Java and FFDec 26.0.0.
 - Likely Ruffle blockers: `MouseWheelEnabler.as` JS injection via `ExternalInterface.call`, the `Server.as` ExternalInterface callbacks, `Security.allowInsecureDomain("*")`, and the self-signed HTTPS crossdomain flow. All untested.
@@ -204,6 +204,6 @@ If the goal is to leave Flash, Ruffle is only a bridge. The route is a client re
 
 Compatibility and extraction remain hypotheses until the proposed prototypes are exercised. No new prototype or implementation validation has been performed for this planning document.
 
-## Status: desktop packaging moved to Tauri
+## Status: desktop packaging
 
-The shipped desktop app no longer contains Flash. `apps/desktop` is a Tauri 2 app (system web view) with the Rust server (`mcity-server` as a library) embedded on a free 127.0.0.1 port; saves stay at the old Electron path (`<config dir>/millionaire-city-app/data/mcity.sqlite`). The original Flash client (Electron 10 + Pepper Flash) survives only in `tools/oracle` for parity checks, with its own pinned `package.json`. See `apps/desktop/README.md`.
+The shipped desktop app no longer contains Flash. `apps/desktop` is a Wails app (system web view) with the Go server in the same process on a free 127.0.0.1 port; saves stay at the old Electron path (`<config dir>/millionaire-city-app/data/mcity.sqlite`). The original Flash client (Electron 10 + Pepper Flash) survives only in `tools/oracle` for parity checks, with its own pinned `package.json`. See `apps/desktop/README.md`.

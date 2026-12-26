@@ -1,27 +1,26 @@
-# Millionaire City (TypeScript client + Rust server). Requires Node 20+, npm and a Rust toolchain (cargo). `make help` lists the targets.
+# Millionaire City (TypeScript client + Go server). Requires Node 22.12+, npm and Go 1.26+. `make help` lists the targets.
 SHELL := /bin/bash
 PORT ?= 31803
 DB ?= $(HOME)/mcity.sqlite
 # OPT: auto = use apps/client/public-opt when it exists; 1 = force optimised assets; 0 = original assets
 OPT ?= auto
-# Cargo may build outside apps/server-rs/target (CARGO_TARGET_DIR or ~/.cargo/config.toml target-dir); ask cargo.
-SERVER_BIN = $(shell node tools/server-binary.mjs)
+SERVER_BIN := apps/server-go/bin/mcity-server$(shell go env GOEXE)
 
 .PHONY: help install build server run dev conformance test typecheck check clean bundle bundle-small app app-dev missions-status
 
 help:
 	@echo "make install       npm ci for the game workspaces"
 	@echo "make build         build the client (apps/client/dist); OPT=1|0|auto selects optimised assets"
-	@echo "make server        build the Rust server (cargo build --release in apps/server-rs)"
-	@echo "make run           start the Rust server on PORT=$(PORT) (builds the client and server first if needed); saves in DB=$(DB)"
+	@echo "make server        build the game server (apps/server-go/bin)"
+	@echo "make run           start the server on PORT=$(PORT) (builds the client and server first if needed); saves in DB=$(DB)"
 	@echo "make dev           server + Vite dev client with hot reload (client on :5176)"
-	@echo "make test          client and rules unit tests plus cargo test for the Rust server"
-	@echo "make conformance   black-box conformance suite against the release server binary (tools/conformance)"
+	@echo "make test          client and rules unit tests plus the Go server tests"
+	@echo "make conformance   black-box conformance suite against the server binary (tools/conformance)"
 	@echo "make typecheck     tsc --noEmit for the client"
 	@echo "make check         typecheck + test"
 	@echo "make bundle        zip of the sources to build elsewhere (tools/make-bundle.sh); bundle-small uses optimised assets"
-	@echo "make app           Tauri desktop installer for this OS (apps/desktop; output in apps/desktop/src-tauri/target/release/bundle/)"
-	@echo "make app-dev       run the Tauri desktop app from the repository (debug build)"
+	@echo "make app           desktop packages for this OS (output in apps/desktop/dist/)"
+	@echo "make app-dev       build and run the desktop app without packing it"
 	@echo "make missions-status  regenerate docs/missions-status.md"
 	@echo "make clean         remove build output"
 
@@ -35,9 +34,9 @@ build:
 	else cd apps/client && npx vite build; fi
 
 server:
-	cd apps/server-rs && cargo build --release
+	cd apps/server-go && go build -trimpath -o bin/ ./cmd/mcity-server
 
-# run/dev/conformance always go through cargo (a no-op in about a second when nothing changed), so edited server code is rebuilt.
+# run/dev/conformance always go through go build (cached when nothing changed), so edited server code is rebuilt.
 run: server
 	@[ -d apps/client/dist ] || $(MAKE) build
 	MCITY_HTTP_PORT=$(PORT) MCITY_DB_PATH=$(DB) MCITY_DISABLE_FB_SHIM=1 $(SERVER_BIN)
@@ -50,7 +49,7 @@ dev: server
 test: server
 	npm run test -w @mcity/client
 	npm run test -w @mcity/rules
-	cd apps/server-rs && cargo test
+	cd apps/server-go && go vet ./... && go test ./...
 
 typecheck:
 	cd apps/client && npx tsc --noEmit
@@ -67,13 +66,14 @@ bundle-small:
 	tools/make-bundle.sh mcity-rewrite-bundle-small.zip --small
 
 app:
-	npm --prefix apps/desktop ci && npm --prefix apps/desktop run build
+	node apps/desktop/scripts/package.mjs
 
 app-dev:
-	npm --prefix apps/desktop ci && npm --prefix apps/desktop run dev
+	node apps/desktop/scripts/package.mjs --app-only
+	apps/desktop/build/bin/millionaire-city
 
 missions-status:
 	python3 tools/missions/mark.py
 
 clean:
-	rm -rf apps/client/dist apps/desktop/src-tauri/target
+	rm -rf apps/client/dist apps/server-go/bin apps/desktop/build/bin apps/desktop/dist

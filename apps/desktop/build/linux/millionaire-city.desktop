@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Millionaire City
+Comment=Millionaire City, offline
+Exec=millionaire-city
+Icon=millionaire-city
+Categories=Game;
+StartupWMClass=millionaire-city

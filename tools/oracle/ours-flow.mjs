@@ -4,7 +4,7 @@
 import { chromium } from "/home/sacca/.bun/install/cache/playwright-core/1.62.1@@@1/index.mjs";
 import { spawn } from "node:child_process";
 import { seedFlow, statOf } from "./flowlib.mjs";
-import { rustServerSpecs } from "./serverCmd.mjs";
+import { serverSpecs } from "./serverCmd.mjs";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path";
 import { fileURLToPath } from "node:url"; import { createRequire } from "node:module";
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, "../..");
@@ -13,7 +13,7 @@ const OUT = process.env.OUT, PORT = Number(process.env.PORT ?? 31863), URL = pro
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mcity-ours-")), dbPath = path.join(tmp, "ours.sqlite");
 const slog = path.join(OUT, "server.log");
-const [px, rsSpec] = rustServerSpecs({ pubBase: PORT, dbPath, cmdlog: path.join(OUT, "cmds.jsonl"), tmp });
+const [px, rsSpec] = serverSpecs({ pubBase: PORT, dbPath, cmdlog: path.join(OUT, "cmds.jsonl"), tmp });
 const extra = [spawn(px.cmd, px.args, { ...px.opts, detached: true, stdio: ["ignore", fs.openSync(path.join(OUT, px.log), "w"), fs.openSync(path.join(OUT, px.log), "a")] })];
 const srv = spawn(rsSpec.cmd, rsSpec.args, { ...rsSpec.opts, detached: true, stdio: ["ignore", fs.openSync(slog, "w"), fs.openSync(slog, "a")] });
 fs.writeFileSync(path.join(OUT, "server.pid"), String(srv.pid));

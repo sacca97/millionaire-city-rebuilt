@@ -1,7 +1,7 @@
 import Database from "better-sqlite3";
 
 /**
- * Thin access to the SQLite file written by the server (schema in apps/server-rs/src/database.rs):
+ * Thin access to the SQLite file written by the server (schema in apps/server-go/store/database.go):
  *   users(id, ext_id, name, created_at), sessions(user_id, token, sync, created_at, updated_at),
  *   save_documents(user_id, tag, json, updated_at), meta(key, value, updated_at).
  * Documents are JSON.stringify'd objects, user 1 is the only player.

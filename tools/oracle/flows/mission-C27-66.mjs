@@ -1,6 +1,6 @@
 // Class C27 investment, representative mission 66 "Investing" (amount 10, investment, unlockLevel 8). Seeded as UP.
 // The `investment` event fires when a finished investment is CLAIMED (PopupInvestSuccess / PopupInvestFail), not when it starts.
-// Offline path (Rust server, docs/rust-server-friends.md): toolbar invest icon (247,455) -> "Send Investment Request" (375,433): the NPC
+// Offline path (docs/npc-friends.md): toolbar invest icon (247,455) -> "Send Investment Request" (375,433): the NPC
 // friends accept at once (POST /local/npc-invest, the page reloads the game) -> three running investments (Ronald, Cindy, Sheik, 19 days).
 // To claim, time-warp them like the seed below (startedAt 21 days ago; the server flips state 2 -> 3 on load), then Investment Portfolio
 // (515,554), "Results" (503,182 per row, rows 69 px apart), close "Well Done" (569,170). Seeded here so the flow can claim in one run.

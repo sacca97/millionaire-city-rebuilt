@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { rustServerSpecs } from "./serverCmd.mjs";
+import { serverSpecs } from "./serverCmd.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const root = path.resolve(here, "../..");
@@ -36,7 +36,7 @@ export async function createOracle(name, { width = 1280, height = 800, seed } = 
   };
   const o = { outDir, dbPath, ports: P, width, height, stopAll, n: 0 };
 
-  for (const s of rustServerSpecs({ pubBase: PB, dbPath, cmdlog: process.env.MCITY_CMDLOG ?? path.join(outDir, "cmds.jsonl"), tmp })) spawnGrp(s.cmd, s.args, s.opts, s.log);
+  for (const s of serverSpecs({ pubBase: PB, dbPath, cmdlog: process.env.MCITY_CMDLOG ?? path.join(outDir, "cmds.jsonl"), tmp })) spawnGrp(s.cmd, s.args, s.opts, s.log);
   for (let i = 0; ; i++) {
     try { if ((await fetch(`http://127.0.0.1:${P.http}/health`)).ok) break; } catch {}
     if (i > 60) throw new Error("server did not start; see out/" + name + "/server.log");

@@ -1,6 +1,6 @@
 # Parity plan: TypeScript rewrite vs the original Millionaire City
 
-Handoff document. Goal: a TypeScript client (`apps/client`) that is equivalent to the original Flash game (0.501), running against the existing server (the server, now `apps/server-rs` (Rust), which keeps the original save/protocol format). Written so another agent (e.g. Codex) can continue without this session's context.
+Handoff document. Goal: a TypeScript client (`apps/client`) that is equivalent to the original Flash game (0.501), running against the existing server (the server, now `apps/server-go` (Go), which keeps the original save/protocol format). Written so another agent (e.g. Codex) can continue without this session's context.
 
 > **Status snapshot (2026-11-25):** the rounds below are the chronological record. Current state: client 1,201 tests
 > (34 files), rules 15, Rust server 60, conformance 209/209, `tsc --noEmit` clean. The tutorial is implemented
@@ -17,7 +17,7 @@ Handoff document. Goal: a TypeScript client (`apps/client`) that is equivalent t
 |---|---|---|
 | Client (Vite + PixiJS v8, DOM UI overlay) | `apps/client/src` | `game/` logic, `view/` rendering, `ui/<area>/` screens, `gui/` widget toolkit, `net/` protocol + command builders, `audio/` |
 | Ported rules library | `packages/rules` | pure TS: definitions, placement, income, timers, XP |
-| Server | `apps/server-rs` (was `apps/server`, TypeScript, in git history) | axum + SQLite JSON documents; extended with `commandHandlers/offline.ts` (ports of original Java semantics) |
+| Server | `apps/server-go` (before that Rust and TypeScript, in git history) | Go + SQLite JSON documents; extended with `commandHandlers/offline.ts` (ports of original Java semantics) |
 | Original decompiled client | `decompiled/scripts/com/dchoc/dollars` | gitignored, regenerate (see below) |
 | Original Java backend (recovered) | `archive-recovery-2026-10-06/java/dollars` | `GamePlay.java`, `SecurityNormal.java`, `Server.java`, `Rules.java`; see `docs/archive-reference.md` |
 | Oracle harness (original Flash client running headless) | `tools/oracle` | the key tool for parity checks |
@@ -44,7 +44,7 @@ Run:
 
 ```text
 # game server on an isolated DB (never reuse another agent's DB):
-make server && MCITY_DB_PATH=/tmp/mc.sqlite MCITY_HTTP_PORT=31803 MCITY_HTTPS_PORT=31804 MCITY_FACEBOOK_PORT=31805 apps/server-rs/target/release/mcity-server
+make server && MCITY_DB_PATH=/tmp/mc.sqlite MCITY_HTTP_PORT=31803 MCITY_HTTPS_PORT=31804 MCITY_FACEBOOK_PORT=31805 apps/server-go/bin/mcity-server
 # client dev server (proxies /Game and /mcity to the server):
 cd apps/client && npx vite --host 127.0.0.1                      # http://127.0.0.1:5173
 # production build served by the game server at http://127.0.0.1:<MCITY_HTTP_PORT>/ :
@@ -58,7 +58,7 @@ Dev helpers in the browser: `window.__mcity` ({conn, game, city, defs, audio}), 
 Automated (must stay green; run before and after every change):
 
 ```text
-make test                                 # client + rules suites and cargo test (Rust server); make conformance for the black-box suite
+make test                                 # client + rules suites and go test (server); make conformance for the black-box suite
 cd apps/client && npx tsc --noEmit        # client typecheck
 ```
 

@@ -1,6 +1,6 @@
 # TypeScript client: development
 
-The rewrite lives in `apps/client` (Vite + PixiJS v8). It talks to the existing (Rust) server through the original protocol (`POST /Game`, XML envelope with CDATA JSON), so saves stay compatible with the Flash client.
+The rewrite lives in `apps/client` (Vite + PixiJS v8). It talks to the Go server (`apps/server-go`) through the original protocol (`POST /Game`, XML envelope with CDATA JSON), so saves stay compatible with the Flash client.
 
 ## One-time asset generation (local only, gitignored)
 
@@ -26,7 +26,7 @@ java -jar generated/tools/ffdec-26.0.0/ffdec.jar -export script decompiled asset
 ```text
 npm ci
 npm run build -w @mcity/shared
-make server && MCITY_DB_PATH=tmp/dev.sqlite "$(node tools/server-binary.mjs)"   # game server (Rust), http://127.0.0.1:31803
+make server && MCITY_DB_PATH=tmp/dev.sqlite "$(node tools/server-binary.mjs)"   # game server, http://127.0.0.1:31803
 npm run dev -w @mcity/client                                  # http://127.0.0.1:5173 (proxies /Game and /mcity)
 ```
 
@@ -44,4 +44,4 @@ Tests: `cd apps/client && npx vitest run`; typecheck: `npx tsc --noEmit`.
 
 ## Desktop app
 
-The client is also shipped in the Tauri app (`apps/desktop`, `make app` / `make app-dev`): the window loads the built client (`apps/client/dist`, bundled as a resource) from the embedded Rust server on `127.0.0.1:<free port>`. Rebuild the client (`make build`) before `make app-dev` to see client changes there; for day-to-day work use `make dev` (Vite hot reload).
+The client is also shipped in the desktop app (`apps/desktop`, `make app` / `make app-dev`): the window loads the built client (`apps/client/dist`, bundled as a resource) from the embedded server on `127.0.0.1:<free port>`. Rebuild the client (`make build`) before `make app-dev` to see client changes there; for day-to-day work use `make dev` (Vite hot reload).

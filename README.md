@@ -1,6 +1,6 @@
 # Millionaire City Rebuilt
 
-Millionaire City Rebuilt is a fan-made local revival of the `0.501` Millionaire City Flash client. It is a TypeScript (Pixi.js) web client, a Rust game server with local SQLite saves, and a Tauri desktop app that bundles both. The original Flash game is not shipped; it is used only as a parity oracle (`tools/oracle`).
+Millionaire City Rebuilt is a fan-made local revival of the `0.501` Millionaire City Flash client. It is a TypeScript (Pixi.js) web client, a Go game server with local SQLite saves, and a desktop app (Wails) that bundles both. The original Flash game is not shipped; it is used only as a parity oracle (`tools/oracle`).
 
 This project is not affiliated with Digital Chocolate, Ubisoft, or Facebook.
 
@@ -8,48 +8,20 @@ Current development status, verification results and known gaps: `docs/status.md
 
 ## Download And Play
 
-For normal play, use a portable release for your operating system:
-
-1. Download the latest `MillionaireCityRebuilt-*-portable-*-x64.zip` from GitHub Releases.
-2. Extract the ZIP.
-3. Run the included Millionaire City Rebuilt app.
-
-No installer is required.
+Download the package for your system from GitHub Releases and install it: `-setup.exe` (Windows), `.dmg` (macOS), `.deb`, `.rpm` or `.tar.gz` (Linux;
+unpack and run `millionaire-city`, needs WebKitGTK 4.1). Linux is the only system it has been tested on.
 
 ## Building
 
-To build from source, install Node.js with npm and a Java runtime first. Node.js 20 and Java 21 are recommended.
-
-1. Clone the repository:
+Needs Node.js 22.12+ and Go 1.26+.
 
 ```text
 git clone https://github.com/wman810/millionaire-city-rebuilt.git
 cd millionaire-city-rebuilt
+make install build run
 ```
 
-2. Install dependencies:
-
-```powershell
-npm install
-```
-
-3. Prepare the private client copy:
-
-```powershell
-npm run prepare-client
-```
-
-For running the desktop client in development, run:
-
-```powershell
-npm run dev:desktop
-```
-
-For running only the local server in development (needs a Rust toolchain), run:
-
-```powershell
-npm run dev:server
-```
+`make help` lists the other targets.
 
 ## Browser Play
 
@@ -57,9 +29,9 @@ npm run dev:server
 
 ## Project Layout
 
-- `apps/server-rs`: local game server in Rust (HTTP, HTTPS Facebook shim, SQLite persistence, launcher page, offline NPC friends); build with `make server`
+- `apps/server-go`: local game server in Go (HTTP, HTTPS Facebook shim, SQLite persistence, launcher page, offline NPC friends); build with `make server`
 - `tools/conformance`: black-box conformance suite for the server binary (`make conformance`)
-- `apps/desktop`: Tauri 2 desktop app (system web view, game server embedded in-process); `src-tauri/` is the Rust shell
+- `apps/desktop`: Wails desktop app (system web view, game server in the same process)
 - `packages/shared`: protocol constants, types, and envelope helpers shared by both apps
 - `assets`: recovered game cache served by the local server
 - `tools/oracle`: parity harness around the ORIGINAL Flash client (its own Electron 10 + Pepper Flash in `tools/oracle/flash`; never shipped)
@@ -73,5 +45,5 @@ and stay out of git. Art is derived from the original game's assets; see NOTICE.
 
 ## Desktop app
 
-`make app-dev` (or `npm run dev:desktop`) runs the Tauri app from the repository; `make app` (or `npm run package`) builds the installer for this OS.
+`make app-dev` builds and runs the desktop app; `make app` packs it for this OS into `apps/desktop/dist/`.
 Details, save locations and CI: `apps/desktop/README.md`.

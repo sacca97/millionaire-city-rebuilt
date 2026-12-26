@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Game } from "../src/game/game";
 import { parseWorld, type WorldState } from "../src/model/save";
 import { GameConnection } from "../src/net/protocol";
-import { setDocument, startTestServer, type TestServer } from "./rustServer";
+import { setDocument, startTestServer, type TestServer } from "./testServer";
 import { fetchText, loadDefsSync } from "./helpers";
 
 const apps: TestServer[] = [];

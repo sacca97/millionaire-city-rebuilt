@@ -1,4 +1,4 @@
-// OUR client against the Rust server: friends bar (get_neighbor_list + NPCs), visit Sheik, Home, investments window.
+// OUR client against the server: friends bar (get_neighbor_list + NPCs), visit Sheik, Home, investments window.
 // usage: CHROME=~/.cache/ms-playwright/chromium-1208/chrome-linux64/chrome MCITY_CLIENT_DIST=/tmp/<build> OUT=<dir> PORT=32520 PREVIEW=http://127.0.0.1:32520/ \
 //        MCITY_ORACLE_SERVER_CMD=<mcity-server> node tools/oracle/ours-flow.mjs friends-ours-probe
 export const seed = (_u, prof) => {

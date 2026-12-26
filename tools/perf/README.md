@@ -1,6 +1,6 @@
 # Headless client soak
 
-`soak.mjs` starts the real Rust server on a temporary save, seeds it post-tutorial with today's daily reward already
+`soak.mjs` starts the real server on a temporary save, seeds it post-tutorial with today's daily reward already
 given, loads the built client in **headless** Chromium and samples JS heap, DOM node count and scene size. It never
 creates a visible window, so it does not take focus from the desktop.
 

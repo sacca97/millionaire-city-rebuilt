@@ -1,19 +1,18 @@
 # Project status
 
-Last updated 2026-11-25 on `main`. This is the authoritative status; the status paragraphs in older documents
+Last updated 2026-12-26. This is the authoritative status; the status paragraphs in older documents
 (`rust-server-plan.md`, `parity-plan.md`, `perf-review.md`, ...) are kept as the history of how the work got here.
 
 ## What the project is
 
-- `apps/server-rs`: `mcity-server`, the Rust game server (axum + rusqlite). It replaces the deleted TypeScript
-  server with the same routes, env vars, SQLite schema and response bytes.
+- `apps/server-go`: `mcity-server`, the Go game server (standard library + `modernc.org/sqlite`, no C compiler needed). It replaces
+  the Rust one, and before that the TypeScript one, with the same routes, env vars, SQLite schema and responses.
 - `apps/client`: the TypeScript/PixiJS web client, including the first-session tutorial, missions, shop, collectibles,
   friends/investments and the original protocol (`POST /Game`, XML envelope with CDATA JSON).
-- `apps/desktop`: Tauri 2 shell with the server embedded in-process (system web view; no Flash, no Electron).
+- `apps/desktop`: Wails window with the server in the same process (system web view; no Flash, no Electron).
 - `tools/oracle`: the original Flash client (Electron 10 + Pepper Flash), kept only as a parity oracle and never shipped.
 
-There is no Rust client rewrite; the client is intentionally TypeScript. See `MODERNIZATION_PLAN.md` for the
-Rust-server/client-engine decision record.
+The client is intentionally TypeScript. See `MODERNIZATION_PLAN.md` for the decision record.
 
 ## Verified on this tree
 
@@ -24,13 +23,13 @@ All of these run headless (terminal, jsdom or headless Chromium only):
 | `tsc --noEmit` | clean |
 | Client tests (`npm run test -w @mcity/client`) | 1,201 passed (34 files), including the real-server integration tests |
 | Rules tests (`npm run test -w @mcity/rules`) | 15 passed |
-| Rust tests (`cargo test` in `apps/server-rs`) | 60 passed |
+| Server tests (`go test -race ./...` in `apps/server-go`) | passed, incl. 3,637 golden cases recorded from the TypeScript server |
+| Go against the former Rust server | same random commands to both: 5,250 steps, no difference in answers or saves (random rewards and clock aside) |
 | Black-box conformance (`make conformance`) | 209/209 passed (15 files) |
 | Mission status (`python3 tools/missions/mark.py`) | MATCH 274, MATCH (oracle) 39, STATIC 5, TODO 0 |
-| Oracle end-to-end (`docs/rust-server-e2e.md`) | only volatile differences (timestamps, random daily reward, client timer jitter) |
+| Oracle end-to-end (`docs/rust-server-e2e.md`) | not repeated with the Go server; with the Rust one only volatile differences (timestamps, random daily reward, client timer jitter) |
 
-Binary paths are resolved through `tools/server-binary.mjs` (`cargo metadata`), so `CARGO_TARGET_DIR` and a
-global cargo `build.target-dir` work for `make`, `run.sh`, conformance, the client integration tests and the oracle.
+`make server` builds `apps/server-go/bin/mcity-server`, which conformance, the client integration tests and the oracle use.
 
 ## Recently completed (previously listed as open)
 
@@ -39,7 +38,7 @@ global cargo `build.target-dir` work for `make`, `run.sh`, conformance, the clie
 - Shop paging is virtualised (current page +/-1); it no longer builds every card of every tab.
 - Renderer resolution is capped, the ticker drops to 30 fps when idle, `/assets/*` is cached immutable, and the
   unused per-item construction `Graphics` is no longer allocated.
-- Offline NPC friends (Ronald/Cindy/Sheik), visits, upgrades and investments are served by the Rust backend;
+- Offline NPC friends (Ronald/Cindy/Sheik), visits, upgrades and investments are served by our server;
   no Facebook is required.
 
 ## Open items
@@ -80,13 +79,13 @@ The stress-city soak from `docs/perf-review.md` (445 items) has not been repeate
 
 ### Packaging
 
-- Only Linux has been run by hand; Windows and macOS installers are built by the manual GitHub workflow but not
-  smoke-tested. Builds are not code-signed.
+- Only the Linux app has been run. The Windows and macOS packages (manual GitHub workflow) have not been built or run since the
+  move to Wails. Builds are not code-signed.
 
 ## Where to look
 
-- `docs/rust-server-plan.md`: server porting history and module map.
-- `docs/rust-server-e2e.md`, `docs/rust-server-friends.md`, `docs/rust-server-performance.md`: server evidence.
+- `docs/rust-server-plan.md`: history of the Rust port.
+- `docs/rust-server-e2e.md`, `docs/npc-friends.md`, `docs/rust-server-performance.md`: server evidence.
 - `docs/parity-audit.md`, `docs/save-parity.md`, `docs/missions-status.md`: gameplay parity.
 - `docs/visual-parity.md`, `docs/tutorial-parity.md`: GUI/tutorial comparisons.
 - `docs/audit-original-mismatches.md`, `docs/client-logic-spec.md`, `docs/feature-inventory.md`: client logic.

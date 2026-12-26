@@ -1,5 +1,5 @@
 // Parses the legacy "XML-as-JSON" save documents (get_world) into typed state.
-// Document shape: {tagName: [children...], attr: "string"}; see apps/server-rs/data/ (save defaults).
+// Document shape: {tagName: [children...], attr: "string"}; see apps/server-go/save/data/ (save defaults).
 
 type Node = Record<string, unknown>;
 

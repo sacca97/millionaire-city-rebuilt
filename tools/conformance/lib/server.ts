@@ -260,7 +260,7 @@ export class ServerHandle {
 
   /**
    * Write state. Documented pattern: STOP the server, write through the SQLite file, START it again, so a server that
-   * caches documents in memory (the Rust one may) sees the seeded state. Set CONF_LIVE_SEED=1 to write while the
+   * caches documents in memory (the Go one does) sees the seeded state. Set CONF_LIVE_SEED=1 to write while the
    * server runs (faster; only valid for servers that read the database on every request, like the TS server).
    */
   async seed(fn: (db: SaveDb) => void): Promise<void> {

@@ -14,7 +14,7 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { serverBinaryPath } from "../server-binary.mjs";
+import { serverBinary } from "../server-binary.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -60,7 +60,7 @@ async function startServer(dbPath, ports, log) {
     MCITY_DISABLE_FB_SHIM: "1",
   };
   const fd = fs.openSync(log, "w");
-  const child = spawn(serverBinaryPath(), [], { cwd: root, env, stdio: ["ignore", fd, fd] });
+  const child = spawn(serverBinary, [], { cwd: root, env, stdio: ["ignore", fd, fd] });
   for (let i = 0; i < 2000; i += 1) {
     if (child.exitCode !== null) throw new Error(`server exited early; see ${log}`);
     try {

@@ -1,7 +1,7 @@
 // Class C34 upgrade sku, representative mission 69 "Friendly Visit II" (type upgrade, parameter houses_008_001, amount 50, unlockSku 68).
 // Seeded as UP with 68 Given (unlockSku). The original registers `upgrade` on every visitor upgrade (StateOnRentVisitor.as:35, key
 // upgrade + sku). Counter shortcut: "upgradehouses_008_001" seeded at 49, one real houses_008_001 upgrade on Sheik (sid 4180 is one,
-// layout apps/server-rs/data/sheikLayout.json, 14 such houses) makes 50. Same visit and grid as mission-C33-68.mjs.
+// layout apps/server-go/save/data/sheikLayout.json, 14 such houses) makes 50. Same visit and grid as mission-C33-68.mjs.
 
 export const seed = (_u, prof) => {
   prof.exp = "6000"; prof.DCCoins = "500000";

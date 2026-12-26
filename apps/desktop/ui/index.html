@@ -9,7 +9,7 @@
 <div id="msg">Starting Millionaire City...</div>
 <div id="err"></div>
 <script>
-  // called by the Rust side when the embedded server could not start
+  // called by main.go when the embedded server could not start
   window.showError = function (text) {
     document.getElementById("msg").style.display = "none";
     var e = document.getElementById("err");

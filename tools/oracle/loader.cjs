@@ -25,7 +25,7 @@ app.whenReady().then(() => {
   });
   win = new BrowserWindow({ width: W, height: H, useContentSize: true, x: 0, y: 0, frame: false, resizable: false,
     webPreferences: { plugins: true, sandbox: false, contextIsolation: true, nodeIntegration: false } });
-  // offline NPC friends (Rust server): the page hook that answers "Send Investment Request"; a 404 (TS server) changes nothing
+  // offline NPC friends: the page hook that answers "Send Investment Request"; a 404 (TS server) changes nothing
   win.webContents.on("dom-ready", () => {
     if (win.webContents.getURL().includes("/launcher")) win.webContents.executeJavaScript(`(function(){var s=document.createElement('script');s.src='/local/npc-friends.js';document.head.appendChild(s);})()`).catch(() => {});
   });

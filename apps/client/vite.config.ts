@@ -31,7 +31,7 @@ function webpFallback(dir: string | false): Plugin {
   };
 }
 
-/** Write .br/.gz next to every text asset in the build output (served by apps/server-rs/src/client_static.rs). */
+/** Write .br/.gz next to every text asset in the build output (served by apps/server-go/web/files.go). */
 function precompress(): Plugin {
   const TEXT = /\.(js|css|json|html|svg|txt|xml|mjs)$/;
   let out = "";

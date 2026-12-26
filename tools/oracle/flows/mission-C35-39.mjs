@@ -1,5 +1,5 @@
 // Class C35 visitCity, representative mission 39 "Visit other Cities" (amount 1, unlockLevel 2). Seeded as UP.
-// Needs the Rust server (offline NPC friends, docs/rust-server-friends.md) and the harness FB mapping (default in loader.cjs).
+// Needs the server (offline NPC friends, docs/npc-friends.md) and the harness FB mapping (default in loader.cjs).
 // The friends bar shows Mayor, Cindy (613,547) and Sheik (688,547). Visit Cindy, dismiss the first-visit "Friend Upgrade" popup
 // (needs two clicks), press Home (365,447): the own city shows "Mission Completed: Visit other Cities".
 export const seed = (_u, prof) => {

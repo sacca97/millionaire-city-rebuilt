@@ -55,7 +55,7 @@ export class InvestUI {
   }
 
   private friend(extId: string): Friend {
-    // npc_<Name> (this client) or the Facebook-style NPC ids the Rust server's shim gives the original client (…101 Ronald, …102 Cindy, …103 Sheik)
+    // npc_<Name> (this client) or the Facebook-style NPC ids the server's shim gives the original client (…101 Ronald, …102 Cindy, …103 Sheik)
     const byFbId = FRIENDS[Number(/^1000000000001(0[1-3])$/.exec(extId)?.[1]) - 1];
     return FRIENDS.find((f) => f.extId === extId) ?? byFbId ?? { extId, name: extId.replace(/^npc_/, ''), photo: '' };
   }

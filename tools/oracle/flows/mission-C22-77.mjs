@@ -1,8 +1,8 @@
 import { addTerrain } from "./lib-commerce.mjs";
 // Class C22 collectUpgraded (sku), rep mission 77 "Shared Deal I" (type collectUpgraded, parameter Houses, amount 50, unlockSku 39).
 // Seeded as UP with 39 Given (unlockSku). Counter shortcut: PollManager "collectUpgradedHouses/49", one upgraded collect makes it 50.
-// The bungalow 2171 (4,2) is the only house: seeded on rent and READY (mode 5). The Rust server upgrades it at get_world (the NPC
-// upgrade, docs/rust-server-friends.md "own-city NPC upgrades": Ronald first, one upgrade per house per day), so the collect pays +10%.
+// The bungalow 2171 (4,2) is the only house: seeded on rent and READY (mode 5). the server upgrades it at get_world (the NPC
+// upgrade, docs/npc-friends.md "own-city NPC upgrades": Ronald first, one upgrade per house per day), so the collect pays +10%.
 // Click (506,364) = bungalow (lib-commerce.mjs). Collect = hover + click.
 export const seed = (u, prof) => {
   prof.exp = "6000"; prof.DCCoins = "500000";

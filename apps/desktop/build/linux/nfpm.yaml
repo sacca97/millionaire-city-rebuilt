@@ -1,0 +1,25 @@
+# deb and rpm packages; paths are relative to apps/desktop. Called by scripts/package.mjs.
+name: millionaire-city
+arch: ${GOARCH}
+version: ${VERSION}
+section: games
+maintainer: Millionaire City Revival contributors <noreply@example.invalid>
+description: Offline revival of the game Millionaire City
+contents:
+  - src: build/bin/millionaire-city
+    dst: /usr/lib/millionaire-city/millionaire-city
+  - src: build/bin/workspace
+    dst: /usr/lib/millionaire-city/workspace
+    type: tree
+  - src: /usr/lib/millionaire-city/millionaire-city
+    dst: /usr/bin/millionaire-city
+    type: symlink
+  - src: build/linux/millionaire-city.desktop
+    dst: /usr/share/applications/millionaire-city.desktop
+  - src: build/appicon.png
+    dst: /usr/share/icons/hicolor/512x512/apps/millionaire-city.png
+overrides:
+  deb:
+    depends: [libwebkit2gtk-4.1-0, libgtk-3-0]
+  rpm:
+    depends: [webkit2gtk4.1, gtk3]

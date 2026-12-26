@@ -2,7 +2,7 @@
 //
 // Citations are relative to decompiled/scripts/com/dchoc/dollars/ (gitignored reference):
 //   UDFO = model/userdata/UserDataFacadeOnline.as   UDF = model/userdata/UserDataFacade.as
-// "Server:" lines name the handler in the former TS server (apps/server/src/commandHandlers.ts, in git history; now apps/server-rs/src/commands/) that consumes the command.
+// "Server:" lines name the handler in the former TS server (apps/server/src/commandHandlers.ts, in git history; now apps/server-go/game/) that consumes the command.
 // "MISMATCH:" lines flag fields the server ignores / mis-handles (the server was intentionally not edited).
 //
 // Builders return PacketCommand without `_cnt`; CommandQueue (session.ts) stamps `_cnt` (Server.sendCommand, Server.as:306).
