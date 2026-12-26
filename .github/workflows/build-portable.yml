@@ -2,6 +2,15 @@ name: Build Desktop Apps
 
 on:
   workflow_dispatch:
+  # Packaging changes are built on every OS, whichever branch they are on.
+  push:
+    paths:
+      - .github/workflows/build-portable.yml
+      - apps/desktop/**
+      - tools/build/**
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -38,13 +47,6 @@ jobs:
         if: runner.os == 'Windows'
         run: choco install nsis -y --no-progress
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: package-lock.json
-
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
@@ -52,13 +54,11 @@ jobs:
           cache-dependency-path: |
             apps/desktop/go.sum
             apps/server-go/go.sum
-
-      - name: Install dependencies
-        run: npm ci
+            tools/build/go.sum
 
       # Builds the web client and the app with the game server inside. Runs on the target OS and CPU: no cross-compiling.
       - name: Build the desktop app
-        run: node apps/desktop/scripts/package.mjs
+        run: go -C tools/build run . desktop
 
       - name: Upload packages
         uses: actions/upload-artifact@v4

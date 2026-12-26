@@ -1,4 +1,4 @@
-// Bundled stand-ins for the Flash-embedded fonts (offline via Vite). Side-effect import.
+// Bundled stand-ins for the Flash-embedded fonts (offline). Side-effect import.
 // Face-name -> CSS mapping lives in fontmap.ts (pure, unit-tested).
 import '@fontsource/lilita-one/400.css';
 import '@fontsource/anton/400.css';

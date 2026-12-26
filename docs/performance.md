@@ -17,7 +17,7 @@ What was done (nothing in `apps/client/public` was modified; the optimised tree 
   - gui + `ground/background`: lossless WebP, URLs unchanged (`X.png` is answered from `X.webp`, see below). ground 8.2 -> 5.2 MB. json minified.
   - every conversion is verified in the script by decoding both files and comparing RGBA arrays (including fully transparent pixels): 15,474 files checked, 0 differences (the script aborts on any mismatch).
   - `--dry-run` reports counts without writing. `tools/prune_assets.py` is the in-place/dry-run reporter for unreachable sprite files (default dry run; prefer optimize_assets.py).
-- Build switch: `MCITY_OPT=1 npx vite build` (or `npm run build:opt -w @mcity/client`) uses `public-opt`; default uses `public`. `MCITY_NO_PUBLIC=1` builds code only.
+- Build switch: `make build` uses `public-opt` when it exists; `OPT=0` uses `public`.
 - `vite.config.ts`: latin-only `@fontsource` aliases, `pixi` manualChunks, precompressed `.br`/`.gz` for text output, dev/preview `.png -> .webp` fallback.
 - Static imports now consistent (rivals.ts, flows.ts, expansion.ts, contract.ts): the dynamic imports were ineffective anyway.
 - Server (`apps/server/src/clientStatic.ts`, tests in `test/clientStatic.test.ts`): `/assets/*` immutable 1 year; `/sprites /gui /ground /audio /fonts` max-age 1 day + ETag/Last-Modified; `index.html` no-cache; precompressed br/gzip for js/css/json/html (gzip on the fly, cached, if no precompressed file); `.png` under gui/ground/sprites served from `.webp` when only that exists. `/Game` and API routes are untouched and uncached.
@@ -30,7 +30,7 @@ Applying it (the user runs this when no other agent uses `apps/client/public`):
 ```text
 python3 tools/optimize_assets.py                 # already produced public-opt; re-run after any re-export
 python3 tools/apply_optimised_assets.py apply    # public -> public-bak, public-opt -> public   (restore: ... restore)
-npm run build:client                             # or: MCITY_OPT=1 npx vite build without swapping
+make build                                       # OPT=1 make build uses public-opt without swapping
 ```
 
 Re-export workflow: the export scripts still emit PNGs (fix_old_grass needs them); always finish with optimize_assets.py.

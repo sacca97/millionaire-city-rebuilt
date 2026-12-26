@@ -20,7 +20,7 @@ The repository contains:
 - (Historical) an Electron 10.4.7 desktop launcher with Pepper Flash; superseded by the Wails app in `apps/desktop`.
 - Selected ActionScript patches in `client-patch-sources`.
 - A JPEXS preparation script, `tools/prepare-client.mjs` (formerly `apps/server/src/scripts/prepareClient.ts`), that produces a modified SWF.
-- Shared protocol helpers in `packages/shared`. Responses contain XML envelopes with JSON command data; saves also use legacy structures.
+- Protocol helpers in `apps/client/src/net` (`packages/shared` was unused and has been removed). Responses contain XML envelopes with JSON command data; saves also use legacy structures.
 
 These are a working preservation foundation, not a complete original development project. No verified complete newer official source release or client archive was identified during the initial research. Neither option depends on finding one.
 

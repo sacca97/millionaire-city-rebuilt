@@ -1,20 +1,20 @@
-# Millionaire City (TypeScript client + Go server). Requires Node 22.12+, npm and Go 1.26+. `make help` lists the targets.
+# Millionaire City (TypeScript client + Go server). Building and running needs Go 1.26+; Node 22.12+ is only for the TypeScript checks and tests. `make help` lists the targets.
 SHELL := /bin/bash
 PORT ?= 31803
 DB ?= $(HOME)/mcity.sqlite
-# OPT: auto = use apps/client/public-opt when it exists; 1 = force optimised assets; 0 = original assets
-OPT ?= auto
+# OPT=1 forces the optimised art, OPT=0 the originals; unset uses apps/client/public-opt when it exists (tools/build).
+BUILD := go -C tools/build run .
 SERVER_BIN := apps/server-go/bin/mcity-server$(shell go env GOEXE)
 
 .PHONY: help install build server run dev conformance test typecheck check clean bundle bundle-small app app-dev missions-status
 
 help:
-	@echo "make install       npm ci for the game workspaces"
-	@echo "make build         build the client (apps/client/dist); OPT=1|0|auto selects optimised assets"
+	@echo "make install       npm ci: Node packages for typecheck, test and conformance (not needed to build or run)"
+	@echo "make build         build the client (apps/client/dist); OPT=0 uses the original art"
 	@echo "make server        build the game server (apps/server-go/bin)"
 	@echo "make run           start the server on PORT=$(PORT) (builds the client and server first if needed); saves in DB=$(DB)"
-	@echo "make dev           server + Vite dev client with hot reload (client on :5176)"
-	@echo "make test          client and rules unit tests plus the Go server tests"
+	@echo "make dev           server + development client that reloads on change (client on :5176)"
+	@echo "make test          client and rules unit tests plus the Go tests"
 	@echo "make conformance   black-box conformance suite against the server binary (tools/conformance)"
 	@echo "make typecheck     tsc --noEmit for the client"
 	@echo "make check         typecheck + test"
@@ -28,10 +28,7 @@ install:
 	npm ci
 
 build:
-	npm run build -w @mcity/shared
-	@if [ "$(OPT)" = "1" ] || { [ "$(OPT)" = "auto" ] && [ -d apps/client/public-opt ]; }; then \
-	  echo "building client with optimised assets"; cd apps/client && MCITY_OPT=1 npx vite build; \
-	else cd apps/client && npx vite build; fi
+	$(BUILD) client
 
 server:
 	cd apps/server-go && go build -trimpath -o bin/ ./cmd/mcity-server
@@ -42,14 +39,14 @@ run: server
 	MCITY_HTTP_PORT=$(PORT) MCITY_DB_PATH=$(DB) MCITY_DISABLE_FB_SHIM=1 $(SERVER_BIN)
 
 dev: server
-	@echo "server on :$(PORT), client dev server on :5176"
 	@(MCITY_HTTP_PORT=$(PORT) MCITY_DB_PATH=$(DB) MCITY_DISABLE_FB_SHIM=1 $(SERVER_BIN)) & \
-	 SERVER=$$!; trap 'kill $$SERVER 2>/dev/null' EXIT INT TERM; cd apps/client && MCITY_SERVER=http://127.0.0.1:$(PORT) npx vite
+	 SERVER=$$!; trap 'kill $$SERVER 2>/dev/null' EXIT INT TERM; MCITY_SERVER=http://127.0.0.1:$(PORT) $(BUILD) dev
 
 test: server
 	npm run test -w @mcity/client
 	npm run test -w @mcity/rules
 	cd apps/server-go && go vet ./... && go test ./...
+	cd tools/build && go vet ./... && go test ./...
 
 typecheck:
 	cd apps/client && npx tsc --noEmit
@@ -66,10 +63,10 @@ bundle-small:
 	tools/make-bundle.sh mcity-rewrite-bundle-small.zip --small
 
 app:
-	node apps/desktop/scripts/package.mjs
+	$(BUILD) desktop
 
 app-dev:
-	node apps/desktop/scripts/package.mjs --app-only
+	$(BUILD) desktop -app-only
 	apps/desktop/build/bin/millionaire-city
 
 missions-status:

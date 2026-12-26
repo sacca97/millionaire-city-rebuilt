@@ -69,7 +69,7 @@ Suggested order (cheapest and most informative first). `rep` skus come from `doc
 2. Act: the flow clicks the minimum real actions that trigger the mission (copy click sequences from the recipe flows; coordinates are in a 760x600 stage and are shared by both clients).
 3. Record: `stat("label")` prints coins/xp/company value; `dump("label")` writes a save dump; the harness writes every cmdList to `cmds.jsonl`. Every flow must call `dump("completed")` after the mission completes and `await reload()` then `dump("final")` after a reload.
 4. Original: `FLOW=<name> MCITY_ORACLE_PORT_BASE=<base> node tools/oracle/run.mjs flow` (outputs `tools/oracle/out/flow-<name>/`).
-5. Ours: build a test client to a scratch dir (`cd apps/client && npx vite build --outDir /tmp/mc-<id>`), then `CHROME=$HOME/.cache/ms-playwright/chromium-1208/chrome-linux64/chrome MCITY_CLIENT_DIST=/tmp/mc-<id> OUT=/tmp/ours-<name> PORT=<port> PREVIEW=http://127.0.0.1:<port>/ node tools/oracle/ours-flow.mjs <name>`.
+5. Ours: build a test client to a scratch dir (`go -C tools/build run . client -out /tmp/mc-<id>`), then `CHROME=$HOME/.cache/ms-playwright/chromium-1208/chrome-linux64/chrome MCITY_CLIENT_DIST=/tmp/mc-<id> OUT=/tmp/ours-<name> PORT=<port> PREVIEW=http://127.0.0.1:<port>/ node tools/oracle/ours-flow.mjs <name>`.
 6. Verify: `python3 tools/missions/verify.py --flow <name> --skus <comma list> --class <Cxx> --reward-group <0|1|2> --reload --orig tools/oracle/out/flow-<name> --ours /tmp/ours-<name>`.
 7. Result: `EQUAL` (evidence written) or `DIFFERENT` with the remaining differences printed: record them in `tools/missions/worker-notes/<Cxx>.md` and stop on that class (do not fix product code).
 

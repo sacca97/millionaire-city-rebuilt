@@ -11,7 +11,7 @@ pixels) and the script aborts on any difference.
 
 Run AFTER export_all_items / export_hq / fix_old_grass / export_gui.
 Usage: optimize_assets.py [--src DIR] [--dst DIR] [--dry-run] [--jobs N]
-Then `MCITY_OPT=1 npx vite build` (or tools/apply_optimised_assets.py to swap it into public/).
+Then `make build` (or tools/apply_optimised_assets.py to swap it into public/).
 """
 import argparse, hashlib, json, os, re, shutil, sys
 from multiprocessing import Pool

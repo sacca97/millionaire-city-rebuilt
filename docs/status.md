@@ -9,6 +9,8 @@ Last updated 2026-12-26. This is the authoritative status; the status paragraphs
   the Rust one, and before that the TypeScript one, with the same routes, env vars, SQLite schema and responses.
 - `apps/client`: the TypeScript/PixiJS web client, including the first-session tutorial, missions, shop, collectibles,
   friends/investments and the original protocol (`POST /Game`, XML envelope with CDATA JSON).
+- `tools/build`: bundles the client (esbuild), serves it during development and packs the desktop app. Building needs only Go;
+  Node is for the type checks, tests and the oracle.
 - `apps/desktop`: Wails window with the server in the same process (system web view; no Flash, no Electron).
 - `tools/oracle`: the original Flash client (Electron 10 + Pepper Flash), kept only as a parity oracle and never shipped.
 
@@ -27,7 +29,7 @@ All of these run headless (terminal, jsdom or headless Chromium only):
 | Go against the former Rust server | same random commands to both: 5,250 steps, no difference in answers or saves (random rewards and clock aside) |
 | Black-box conformance (`make conformance`) | 209/209 passed (15 files) |
 | Mission status (`python3 tools/missions/mark.py`) | MATCH 274, MATCH (oracle) 39, STATIC 5, TODO 0 |
-| Oracle end-to-end (`docs/rust-server-e2e.md`) | not repeated with the Go server; with the Rust one only volatile differences (timestamps, random daily reward, client timer jitter) |
+| Original Flash client against the Go server (`FLOW=build-flow`) | same commands and final save as the earlier run, except client timers and dates |
 
 `make server` builds `apps/server-go/bin/mcity-server`, which conformance, the client integration tests and the oracle use.
 

@@ -6,8 +6,8 @@ def load(f):
     out = []
     for l in open(f):
         r = json.loads(l); b = r['body']
-        m = re.search(r'data=(.*?)&(?:uid|flash_version|sig)=', b, re.S)
-        try: j = json.loads(m.group(1))
+        # the client sends the form fields in any order, so stop where the JSON ends
+        try: j = json.JSONDecoder().raw_decode(b, b.index('data=') + 5)[0]
         except Exception: j = b
         out.append(j)
     return out

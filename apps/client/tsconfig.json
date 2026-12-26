@@ -8,7 +8,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "isolatedModules": true,
-    "types": ["vite/client"],
+    "types": [],
     "baseUrl": ".",
     "paths": { "@mcity/rules": ["../../packages/rules/src/index.ts"] }
   },

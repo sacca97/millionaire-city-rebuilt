@@ -1,4 +1,4 @@
-# deb and rpm packages; paths are relative to apps/desktop. Called by scripts/package.mjs.
+# deb and rpm packages; paths are relative to apps/desktop. Called by tools/build.
 name: millionaire-city
 arch: ${GOARCH}
 version: ${VERSION}

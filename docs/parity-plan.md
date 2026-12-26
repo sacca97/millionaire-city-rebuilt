@@ -31,7 +31,6 @@ The optimised art (`apps/client/public-opt/`) is committed, so a checkout render
 
 ```text
 npm ci
-npm run build -w @mcity/shared
 # FFDec 26.0.0 -> generated/tools/ffdec-26.0.0/ffdec.jar (npm run prepare-client downloads it too)
 java -jar generated/tools/ffdec-26.0.0/ffdec.jar -export script decompiled assets/dchoc1-a.akamaihd.net/0.501/mcity/Datas/Dollars.swf
 python3 tools/export_all_items.py && python3 tools/export_hq.py && python3 tools/export_framerates.py
@@ -46,9 +45,9 @@ Run:
 # game server on an isolated DB (never reuse another agent's DB):
 make server && MCITY_DB_PATH=/tmp/mc.sqlite MCITY_HTTP_PORT=31803 MCITY_HTTPS_PORT=31804 MCITY_FACEBOOK_PORT=31805 apps/server-go/bin/mcity-server
 # client dev server (proxies /Game and /mcity to the server):
-cd apps/client && npx vite --host 127.0.0.1                      # http://127.0.0.1:5173
+go -C tools/build run . dev                                      # http://127.0.0.1:5176
 # production build served by the game server at http://127.0.0.1:<MCITY_HTTP_PORT>/ :
-npm run build:client && (start server as above)
+make build && (start server as above)
 ```
 
 Dev helpers in the browser: `window.__mcity` ({conn, game, city, defs, audio}), debug panel on the backtick key (time scale, build, collect all), `?skipTutorial`. Screenshot helper pattern: Playwright (`playwright-core`, Chromium at `~/.cache/ms-playwright/chromium-1208/chrome-linux64/chrome`, launch args `--use-gl=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`).
@@ -151,7 +150,7 @@ D. Shipping (not started)
 
 ## Round 6 update (quality and optimisation)
 
-- Assets/build (`docs/performance.md`, "Assets and build"): optimised build staged in `apps/client/public-opt/` (lossless WebP, dedup, 333 unreachable clips dropped): 537 MB -> 277 MB, boot 311 req / 14.4 MB -> 260 req / 7.8 MB, pixel check 0 diffs over 15,474 files. NOT swapped in: run `python3 tools/apply_optimised_assets.py apply` (backup in `public-bak`, `restore` undoes) only when no other agent is using `apps/client/public`; then `npm run build:client` (`MCITY_OPT=1` selects public-opt). Pipeline order: export -> `fix_old_grass.py` -> `optimize_assets.py`. Server static serving (`apps/server/src/clientStatic.ts`): brotli/gzip, immutable caching for hashed assets, ETag + 1-day for sprites/gui/ground/audio, serves `X.png` from `X.webp`.
+- Assets/build (`docs/performance.md`, "Assets and build"): optimised build staged in `apps/client/public-opt/` (lossless WebP, dedup, 333 unreachable clips dropped): 537 MB -> 277 MB, boot 311 req / 14.4 MB -> 260 req / 7.8 MB, pixel check 0 diffs over 15,474 files. NOT swapped in: run `python3 tools/apply_optimised_assets.py apply` (backup in `public-bak`, `restore` undoes) only when no other agent is using `apps/client/public`; then `make build` (`OPT=1` selects public-opt). Pipeline order: export -> `fix_old_grass.py` -> `optimize_assets.py`. Server static serving (`apps/server/src/clientStatic.ts`): brotli/gzip, immutable caching for hashed assets, ETag + 1-day for sprites/gui/ground/audio, serves `X.png` from `X.webp`.
 - Runtime (`docs/performance.md`): viewport culling, fewer per-frame allocations, overlay transform caching; ~8-10% fps and ~2x less JS per frame on a 441-item stress city (SwiftShader; ~90% of main-thread time is software fill, so real GPUs will differ). Remaining runtime lever: sprite atlases / fewer sprites.
 - Bug fixed: the client crashed at boot (`Economy.nodeOf`) when a save held an item whose definition is not served (e.g. expired limited-edition `houses_015_001_bavarian`). `Game.boot` now keeps such items in the save untouched but does not simulate them (`console.warn`). Covered by tsc/vitest only; not driven at runtime with such a save. TODO: add a regression test with a save containing an unknown sku.
 - Open question: in the stress city a click on a decoration selected nothing (before and after the perf changes). Check against the original (`ItemObject`/`Tool` select rules for decorations) and the oracle whether decorations are selectable; may be correct.

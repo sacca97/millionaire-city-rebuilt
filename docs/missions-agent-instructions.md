@@ -7,7 +7,7 @@ Read `docs/missions-efficient-plan.md` first for the idea and the tooling. This 
 - Repo: `/home/sacca/Projects/millionaire-city-rebuilt`. Nothing is committed; never run `git commit`, `git add`, `git stash`, `git checkout`, `git reset`, `rm -rf` outside your own scratch dirs.
 - Never `pkill`/`killall` by name or pattern. Start a process with `setsid nohup ... &`, note the PID, kill by PID only. Check ports with `ss -ltnp | grep <port>`. Leave nothing running when you finish (servers, vite, Xvfb, Electron, Chromium).
 - Never touch the shared dev server (ports 31803/31804/5173) or `tmp/dev.sqlite`. Use only the ports assigned to you, temp databases, and scratch dirs under `/tmp/<your-name>-...`.
-- Never run `tools/apply_optimised_assets.py` or modify `apps/client/public/`. Build test clients to a scratch dir (`cd apps/client && npx vite build --outDir /tmp/mc-<your-name>`), never into `apps/client/dist`.
+- Never run `tools/apply_optimised_assets.py` or modify `apps/client/public/`. Build test clients to a scratch dir (`go -C tools/build run . client -out /tmp/mc-<your-name>`), never into `apps/client/dist`.
 - Do not edit generated files: `docs/missions-status.md`, `docs/missions-classes.md`, `tools/missions/out/*`, `tools/missions/evidence/*` (only `verify.py` writes there).
 - Be honest in reports. "I could not run it" is a valid result; guessing a status is not. Quote tool output verbatim, do not paraphrase numbers.
 - Disk: /tmp is a quota-limited tmpfs; delete your scratch builds when done (each client build is about 500 MB).
@@ -32,7 +32,7 @@ FOR EACH CLASS, EXACTLY THESE STEPS
     Note: type, parameter, amount, condition, unlockLevel/unlockSku, rewardType/rewardAmount (+ABtest variants).
  2. Create tools/oracle/flows/mission-<class>-<rep>.mjs by COPYING the closest existing flow. Change only: the file header comment, the seed (mission list "Up" chunk = the rep sku; money/xp high enough; poll counters if the mission needs a partially filled counter, see recipes), and the actions that trigger THIS mission (the smallest real actions, from the recipes). Keep the ending: dump("completed"); await reload(); stat("reloaded"); dump("final").
  3. Build our client to a scratch dir (once per session is enough unless apps/client/src changed):
-      cd apps/client && npx vite build --outDir /tmp/mc-<scratch>
+      go -C tools/build run . client -out /tmp/mc-<scratch>
  4. Run the ORIGINAL (takes ~1-3 min; the game needs ~45 s to load):
       cd /home/sacca/Projects/millionaire-city-rebuilt && FLOW=mission-<class>-<rep> MCITY_ORACLE_PORT_BASE=<base> node tools/oracle/run.mjs flow
     Output: tools/oracle/out/flow-mission-<class>-<rep>/ (screenshots, cmds.jsonl, *.saves.json). LOOK at the screenshots (open the PNGs): confirm the mission really completed (popup "Mission completed" visible, coins changed). If not, fix the CLICKS in your flow (not the product) and rerun. Max 3 attempts per flow; after that write what blocks you in the class note and move on.
@@ -126,7 +126,7 @@ You are the SOLE AGENT on the mission-parity task of /home/sacca/Projects/millio
 STEP 0 (once per session, in this order): read docs/missions-agent-instructions.md sections 0, 1 and 6; docs/missions-flow-recipes.md; tools/oracle/README.md; tools/missions/worker-notes/PROGRESS.md. Do not read anything else unless a step below says so. Never read decompiled sources, archive-recovery, or product code unless a step says so.
 
 YOUR SETTINGS: oracle ports MCITY_ORACLE_PORT_BASE=31853, our PORT=31863, scratch name solo. Build our test client once per session (only again if apps/client/src changed):
-  cd /home/sacca/Projects/millionaire-city-rebuilt/apps/client && npx vite build --outDir /tmp/mc-solo
+  cd /home/sacca/Projects/millionaire-city-rebuilt && go -C tools/build run . client -out /tmp/mc-solo
 Verify the build finished and /tmp/mc-solo/index.html exists.
 
 LOOP over the classes in the order given in section 6 of the instructions, skipping classes already EQUAL in PROGRESS.md:
@@ -188,7 +188,7 @@ STEP 0, once per session, read in this order and nothing else unless a step says
 Do not read decompiled sources, archive-recovery, or product code.
 
 SETTINGS: oracle ports MCITY_ORACLE_PORT_BASE=31853, our PORT=31863, scratch name solo. Build our test client once per session (and again only if the lead tells you apps/client changed):
-  cd /home/sacca/Projects/millionaire-city-rebuilt/apps/client && npx vite build --outDir /tmp/mc-solo
+  cd /home/sacca/Projects/millionaire-city-rebuilt && go -C tools/build run . client -out /tmp/mc-solo
 Confirm /tmp/mc-solo/index.html exists.
 
 CLASS ORDER (skip classes already EQUAL in docs/missions-status.md, skip C26 until the lead says the construction-end notification is implemented, never attempt C13 C14 C03 C04 C05 C25): 

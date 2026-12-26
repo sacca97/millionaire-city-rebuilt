@@ -22,7 +22,7 @@ rm -f "$OUT_ABS"
 
 PATHS=(
   Makefile build.sh run.sh package.json package-lock.json tsconfig.base.json LICENSE NOTICE.md README.md
-  scripts packages apps/server-go apps/client assets docs tools
+  packages apps/server-go apps/client assets docs tools
   apps/desktop
 )
 EXCLUDES=(
@@ -49,7 +49,7 @@ fi
 echo "bundle: $OUT_ABS ($(du -h "$OUT_ABS" | cut -f1))"
 cat <<'MSG'
 
-On the other machine (Node 22.12+ and Go 1.26+, https://go.dev/dl):
+On the other machine (Go 1.26+, https://go.dev/dl):
   unzip mcity-rewrite-bundle.zip -d millionaire-city-rebuilt && cd millionaire-city-rebuilt
   ./build.sh
   ./run.sh

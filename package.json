@@ -2,7 +2,7 @@
   "name": "millionaire-city-private-server",
   "private": true,
   "version": "0.1.0",
-  "description": "Millionaire City (TypeScript rewrite): game server, web client and desktop packaging",
+  "description": "Millionaire City: TypeScript type checking, tests and parity tools (building needs only Go, see Makefile)",
   "author": "Millionaire City Revival contributors",
   "workspaces": [
     "apps/client",
@@ -10,22 +10,12 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:server": "cd apps/server-go && go run ./cmd/mcity-server",
-    "dev:client": "npm run dev -w @mcity/client",
-    "build": "npm run build:client",
-    "build:client": "npm run build -w @mcity/shared && npm run build -w @mcity/client",
-    "start": "npm run build:client && npm run dev:server",
-    "test": "npm run test -w @mcity/client && npm run test -w @mcity/rules && cd apps/server-go && go test ./...",
+    "test": "npm run test -w @mcity/client && npm run test -w @mcity/rules",
     "typecheck": "npm run typecheck -w @mcity/client",
     "conformance": "npm run conformance -w @mcity/conformance",
-    "prepare-client": "node tools/prepare-client.mjs",
-    "dev:desktop": "make app-dev",
-    "package": "node apps/desktop/scripts/package.mjs"
+    "prepare-client": "node tools/prepare-client.mjs"
   },
   "engines": {
     "node": ">=22.12"
-  },
-  "dependencies": {
-    "@mcity/shared": "^0.1.0"
   }
 }

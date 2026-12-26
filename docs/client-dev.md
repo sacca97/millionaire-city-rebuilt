@@ -24,11 +24,10 @@ java -jar generated/tools/ffdec-26.0.0/ffdec.jar -export script decompiled asset
 ## Running
 
 ```text
-npm ci
-npm run build -w @mcity/shared
-make server && MCITY_DB_PATH=tmp/dev.sqlite "$(node tools/server-binary.mjs)"   # game server, http://127.0.0.1:31803
-npm run dev -w @mcity/client                                  # http://127.0.0.1:5173 (proxies /Game and /mcity)
+make dev DB=tmp/dev.sqlite   # game server on :31803, client on http://127.0.0.1:5176 (reloads on change)
 ```
+
+The build tool is `tools/build` (Go, esbuild). Node is only needed for the checks, after `npm ci`.
 
 Tests: `cd apps/client && npx vitest run`; typecheck: `npx tsc --noEmit`.
 
@@ -44,4 +43,4 @@ Tests: `cd apps/client && npx vitest run`; typecheck: `npx tsc --noEmit`.
 
 ## Desktop app
 
-The client is also shipped in the desktop app (`apps/desktop`, `make app` / `make app-dev`): the window loads the built client (`apps/client/dist`, bundled as a resource) from the embedded server on `127.0.0.1:<free port>`. Rebuild the client (`make build`) before `make app-dev` to see client changes there; for day-to-day work use `make dev` (Vite hot reload).
+The client is also shipped in the desktop app (`apps/desktop`, `make app` / `make app-dev`): the window loads the built client (`apps/client/dist`, bundled as a resource) from the embedded server on `127.0.0.1:<free port>`. Rebuild the client (`make build`) before `make app-dev` to see client changes there; for day-to-day work use `make dev` (reloads on change).

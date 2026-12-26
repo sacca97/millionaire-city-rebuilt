@@ -4,14 +4,13 @@ A [Wails](https://wails.io) window (the system's web view: WebKitGTK, WebView2 o
 (`apps/server-go`, package `web`) runs in the same process on a free port of `127.0.0.1`; the window shows `ui/index.html` until it is up.
 
 ```
-npm ci           # repository root, once
 make app-dev     # build and run, without packing
 make app         # packages for this OS and CPU in apps/desktop/dist/
 ```
 
-`scripts/package.mjs` does the work: it builds the client (`public-opt` art when present, `OPT=0` for the originals; `--skip-client` reuses
+`tools/build` does the work: it builds the client (`public-opt` art when present, `OPT=0` for the originals; `-skip-client` reuses
 the last build), copies the game files to `build/bin/workspace`, runs `wails build` and packs the result: `.tar.gz`, `.deb` and `.rpm` on
-Linux, `.dmg` on macOS, an NSIS installer on Windows. Needs Node 22.12+, Go 1.26+, and
+Linux, `.dmg` on macOS, an NSIS installer on Windows. Needs Go 1.26+ and
 
 - Linux: `libwebkit2gtk-4.1-dev libgtk-3-dev` (Fedora: `webkit2gtk4.1-devel gtk3-devel`)
 - macOS: the Xcode command line tools
